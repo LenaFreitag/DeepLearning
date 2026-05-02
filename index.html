@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deep Learning</title>
+  <script src="https://cdn.jsdelivr.net/npm/ml5@latest/dist/ml5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+  <h1>Bilderkennung (Klassifikation) mit dem ml5 Framework</h1>
+
+  <div class="layout">
+    <div class="left">
+
+      <div id="imageList">
+        <div class="thumb-wrap">
+          <img class="thumb" src="images/correct/Golden Retriever.png" alt="Golden Retriever" data-expected="Golden Retriever" data-category="correct">
+          <div class="thumb-side">
+            <div class="thumb-info">
+              <div class="resultTitle">Warte auf Modell...</div>
+              <div class="resultStatus"></div>
+              <div class="expectedText"></div>
+            </div>
+            <canvas class="thumb-chart"></canvas>
+          </div>
+        </div>
+        <div class="thumb-wrap">
+          <img class="thumb" src="images/correct/Daisy.png" alt="Daisy" data-expected="Daisy" data-category="correct">
+          <div class="thumb-side">
+            <div class="thumb-info">
+              <div class="resultTitle">Warte auf Modell...</div>
+              <div class="resultStatus"></div>
+              <div class="expectedText"></div>
+            </div>
+            <canvas class="thumb-chart"></canvas>
+          </div>
+        </div>
+        <div class="thumb-wrap">
+          <img class="thumb" src="images/correct/Strawberry.png" alt="Strawberry" data-expected="Strawberry" data-category="correct">
+          <div class="thumb-side">
+            <div class="thumb-info">
+              <div class="resultTitle">Warte auf Modell...</div>
+              <div class="resultStatus"></div>
+              <div class="expectedText"></div>
+            </div>
+            <canvas class="thumb-chart"></canvas>
+          </div>
+        </div>
+        <div class="thumb-wrap">
+          <img class="thumb" src="images/false/Bowl of Fruit.png" alt="Bowl of Fruit" data-expected="Bowl of Fruit" data-category="incorrect">
+          <div class="thumb-side">
+            <div class="thumb-info">
+              <div class="resultTitle">Warte auf Modell...</div>
+              <div class="resultStatus"></div>
+              <div class="expectedText"></div>
+            </div>
+            <canvas class="thumb-chart"></canvas>
+          </div>
+        </div>
+        <div class="thumb-wrap">
+          <img class="thumb" src="images/false/Sunflower.png" alt="Sunflower" data-expected="Sunflower" data-category="incorrect">
+          <div class="thumb-side">
+            <div class="thumb-info">
+              <div class="resultTitle">Warte auf Modell...</div>
+              <div class="resultStatus"></div>
+              <div class="expectedText"></div>
+            </div>
+            <canvas class="thumb-chart"></canvas>
+          </div>
+        </div>
+        <div class="thumb-wrap">
+          <img class="thumb" src="images/false/Biker.png" alt="Biker" data-expected="Biker" data-category="incorrect">
+          <div class="thumb-side">
+            <div class="thumb-info">
+              <div class="resultTitle">Warte auf Modell...</div>
+              <div class="resultStatus"></div>
+              <div class="expectedText"></div>
+            </div>
+            <canvas class="thumb-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+          <!-- Upload / Drag & Drop Bereich -->
+          <section class="uploader">
+            <h2>Eigenes Bild hochladen</h2>
+            <div id="dropArea" class="drop-area">
+              <p class="drop-instructions">Ziehe ein Bild hierher oder klicke zum Auswählen</p>
+              <input id="fileInput" type="file" accept="image/*" />
+            </div>
+            <div class="upload-controls">
+              <label><input id="autoClassify" type="checkbox"> Automatisch klassifizieren</label>
+              <button id="classifyBtn">Classify</button>
+            </div>
+
+            <div class="thumb-wrap upload-preview">
+              <img id="previewImg" class="thumb" src="" alt="Vorschau">
+              <div class="thumb-side">
+                <div class="thumb-info">
+                  <div id="previewTitle" class="resultTitle">Keine Vorschau</div>
+                  <div id="previewStatus" class="resultStatus"></div>
+                  <div id="previewExpected" class="expectedText"></div>
+                </div>
+                <canvas id="previewChart" class="thumb-chart"></canvas>
+              </div>
+            </div>
+          </section>
+
+    
+  <!-- Diskussion & Dokumentation will be rendered inside .page below -->
+  <section class="notes">
+    <h2>Diskussion</h2>
+    <p>Bei den Ergebnissen sieht man gut, dass das vortrainierte Modell aus dem ml5 Framework vor allem bei klaren Bildern gut funktioniert. Der Hund (78,5 %), die Blume (93,6 %) und die Erdbeeren (59,0 %) wurden richtig erkannt. Vor allem die hohe Confidence bei der Blume zeigt, dass solche Objekte gut im Training vertreten sind. Bei der Erdbeere ist der Wert niedriger, was darauf hindeutet, dass mehrere ähnliche Klassen infrage kommen.</p>
+
+    <p>Schwieriger wird es bei komplexeren oder ungewöhnlichen Bildern. Die Obstschale wurde nur mit 9,0 % als „strawberry“ erkannt, da mehrere Objekte im Bild sind. Auch die gezeichnete Sonnenblume wurde falsch klassifiziert (10,7 %), was zeigt, dass das Modell eher auf reale Fotos trainiert ist. Beim verschwommenen Fahrradfahrer (8,5 %) sieht man, dass Unschärfe die Erkennung deutlich verschlechtert.</p>
+
+    <p>Insgesamt hängt das Ergebnis stark von der Bildqualität und der Ähnlichkeit zu den Trainingsdaten (ImageNet) ab. Die Prozentwerte zeigen, wie sicher sich das Modell ist, sind aber keine Garantie für eine richtige Klassifikation.</p>
+
+    <h2>Dokumentation</h2>
+    <h3>1) Technisch</h3>
+    <ul>
+      <li><strong>ml5.js</strong>: Wrapper für TensorFlow.js, verwendet hier zum einfachen Laden und Verwenden von MobileNet für Bildklassifikation.</li>
+      <li><strong>Chart.js</strong>: Darstellung der Top‑N Vorhersagen als Balkendiagramm.</li>
+      <li><strong>chartjs-plugin-datalabels</strong>: Zeigt Werte direkt auf den Balken an.</li>
+      <li><strong>Vanilla JS / HTML / CSS</strong>: UI, Drag-&amp;Drop, FileReader, DOM-Manipulation.</li>
+    </ul>
+
+    <h3>2) Fachlich</h3>
+    <p>Implementierung: Die Seite lädt MobileNet (ml5) und klassifiziert Beispielbilder automatisch. Nutzer können eigene Bilder per Drag‑&‑Drop oder Datei‑Upload hinzufügen; das Bild wird angezeigt und kann per Button (oder automatisch) klassifiziert werden. Die Top‑3 Ergebnisse werden als Prozentsatz dargestellt. </p>
+    <p>Ergebnisse und Erfahrungen: MobileNet ist gut für generelle Objektklassen, aber unsicher bei feinen Rasseunterschieden oder bei schlechten Bildbedingungen. Quellen: MobileNet (TensorFlow), ml5.js Dokumentation, Chart.js Dokumentation.</p>
+  </section>
+
+  </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

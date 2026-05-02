@@ -1,0 +1,221 @@
+/* ---------------------------
+   Theme variables (easy to tweak)
+   --------------------------- */
+:root {
+  /* sizes */
+  --thumb-size: 220px; 
+  --page-max-width: 1100px;
+  --gutter: 16px;
+
+  /* colors */
+  --color-bg: #ffffff; 
+  --color-page: #fff6f0;
+  --color-page-border: #ffe9d8;
+  --color-muted: #666666;
+  --color-primary: #3678c8;
+  --color-success: #0a8a3a;
+  --color-danger:  #d64545;
+
+  /* UI */
+  --radius: 8px;
+  --page-border-width: 8px;
+  --control-radius: 6px;
+}
+
+/* ---------------------------
+   Global layout & typography
+   --------------------------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: #222;
+  font-family: 'Baloo 2', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.page {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--color-page);
+  padding: 28px;
+  border-left: var(--page-border-width) solid var(--color-page-border);
+  border-right: var(--page-border-width) solid var(--color-page-border);
+  border-radius: 0;
+}
+
+h1 { font-size: 1.8rem; margin: 0 0 18px 0; text-align: center; }
+
+/* layout helpers */
+.layout { display: block; }
+
+/* ---------------------------
+   Thumbnails + result card
+   --------------------------- */
+.thumb-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gutter);
+  background: #ffffff; 
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.thumb {
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border-radius: calc(var(--radius));
+  object-fit: cover;
+  display: block;
+  background: #f0f0f0;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.thumb-side {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.thumb-info { 
+    min-width: 220px; 
+    max-width: 360px; 
+}
+
+.resultTitle { 
+    font-weight: 700; 
+    font-size: 1rem; 
+    margin-bottom: 6px; 
+}
+
+.resultStatus { 
+    font-weight: 600; 
+    margin-bottom: 4px; 
+}
+
+.resultStatus.correct { 
+    color: var(--color-success); 
+}
+
+.resultStatus.incorrect { 
+    color: var(--color-danger); 
+}
+
+.expectedText { 
+    color: var(--color-muted); 
+    font-size: 0.9rem; 
+}
+
+.thumb-chart {
+  flex: 1 1 380px;
+  width: 100%;
+  max-width: 520px;
+  height: var(--thumb-size);
+}
+
+/* ---------------------------
+   Upload / Drop area
+   --------------------------- */
+.uploader { 
+    margin-top: 20px; 
+}
+
+.uploader h2 {
+    margin: 18px 0 8px 0; 
+    text-align: left; 
+    font-size: 1.1rem; 
+}
+
+.drop-area {
+  border: 2px dashed rgba(0,0,0,0.08);
+  padding: 18px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: rgba(255,255,255,0.6);
+}
+.drop-area.dragover { 
+    background: rgba(255,230,220,0.9); 
+    border-color: rgba(0,0,0,0.12); 
+}
+
+.drop-area input[type=file] { 
+    position: absolute; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%; 
+    opacity: 0; 
+    cursor: pointer; 
+}
+
+.drop-instructions { 
+    margin: 0; 
+    color: var(--color-muted); 
+}
+
+.upload-controls { 
+    margin-top: 10px; 
+    display:flex; 
+    gap:12px; 
+    align-items:center; 
+}
+
+#classifyBtn {
+  padding: 8px 12px;
+  background: var(--color-page-border);
+  border: 0;
+  color: #222;
+  border-radius: var(--control-radius);
+  cursor: pointer;
+}
+
+.upload-preview { margin-top: 12px; }
+.upload-preview .thumb { display: block; }
+.upload-preview.has-preview .thumb { background: none; }
+.upload-preview .thumb + .thumb-side { align-items: center; }
+.upload-preview canvas { display: none; }
+.upload-preview.has-chart canvas { display: block; }
+
+/* ---------------------------
+   Responsive adjustments
+   --------------------------- */
+@media (max-width: 720px) {
+    :root { 
+    --thumb-size: min(320px, 90vw); 
+    }
+
+    .thumb-wrap { 
+        flex-direction: column; 
+        align-items: center; 
+    }
+
+    .thumb-side { 
+        flex-direction: column; 
+        align-items: stretch; 
+    }
+
+    .thumb-info { 
+        width: 100%; 
+        text-align: center; 
+    }
+
+    .thumb { 
+        width: 100%; 
+        max-width: 360px; 
+        height: auto; 
+        aspect-ratio: 1/1; 
+    }
+
+    .thumb-chart { 
+        width: 100%; 
+        height: var(--thumb-size); 
+    }
+}
