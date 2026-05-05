@@ -133,7 +133,7 @@
     </ul>
 
     <h3>2) Fachlich</h3>
-      <p>Implementierung: Beim Start lädt <code>app.js</code> das MobileNet‑Modell über eine Wrapper‑Funktion. Die Beispielbilder werden automatisch klassifiziert und die Ergebnisse in den jeweiligen Chart‑Containern angezeigt. Der Upload‑Flow in <code>uploader.js</code> arbeitet in Schritten: 1) grobe Validierung (MIME‑Type), 2) Laden des Image zur Prüfung auf Lesbarkeit, 3) Mindestauflösung (Standard 20×20), 4) Anzeige der Preview per Data‑URL, 5) Klassifikation auf Knopfdruck; anschliessend werden die Top‑N Confidence‑Werte als Balkendiagramm dargestellt.</p>
+      <p>Implementierung: Beim Start lädt <code>app.js</code> das MobileNet‑Modell über eine Wrapper‑Funktion. Die Beispielbilder werden automatisch klassifiziert und die Ergebnisse in den jeweiligen Diagrammen angezeigt. Der Upload in <code>uploader.js</code> arbeitet in folgenden Schritten: 1) Validierung (MIME‑Type), 2) Laden des Image zur Prüfung auf Lesbarkeit, 3) Mindestauflösung (Standard 20×20), 4) Anzeige des Bildes per Data‑URL, 5) Klassifikation bei Klick auf Button und anschliessend werden die Top‑N Confidence‑Werte als Balkendiagramm dargestellt.</p>
       <p>Wichtige Beobachtungen: MobileNet liefert in vielen Fällen nützliche Confidence‑Werte, ist jedoch eingeschränkt bei feinen Unterscheidungen (z. B. Unterklassen wie Hunderassen), Zeichnungen oder Szenen mit mehreren gleichwertigen Objekten. Die Visualisierung macht Unsicherheit gut sichtbar (breite Verteilungen oder niedrige Spitzenwerte). Quellen/Referenzen: MobileNet (TensorFlow), ml5.js Dokumentation, Chart.js.</p>
   </section>
 
