@@ -89,25 +89,26 @@
 
           <!-- Upload / Drag & Drop Bereich -->
           <section class="uploader">
-            <h2>Eigenes Bild hochladen</h2>
-            <div id="dropArea" class="drop-area">
-              <p class="drop-instructions">Ziehe ein Bild hierher oder klicke zum Auswählen</p>
-              <input id="fileInput" type="file" accept="image/*" />
-            </div>
-            <div class="upload-controls">
-              <label><input id="autoClassify" type="checkbox"> Automatisch klassifizieren</label>
-              <button id="classifyBtn">Classify</button>
-            </div>
-
-            <div class="thumb-wrap upload-preview">
-              <img id="previewImg" class="thumb" src="" alt="Vorschau">
-              <div class="thumb-side">
-                <div class="thumb-info">
-                  <div id="previewTitle" class="resultTitle">Keine Vorschau</div>
-                  <div id="previewStatus" class="resultStatus"></div>
-                  <div id="previewExpected" class="expectedText"></div>
+            <h2 class="uploader-title">Eigenes Bild hochladen</h2>
+            <div class="uploader-inner">
+              <div class="thumb-wrap upload-preview">
+                <div id="dropArea" class="drop-area">
+                  <p class="drop-instructions">Ziehe ein Bild hierher oder klicke zum Auswählen</p>
+                  <input id="fileInput" type="file" accept="image/*" />
+                  <img id="previewImg" class="thumb" src="" alt="">
                 </div>
-                <canvas id="previewChart" class="thumb-chart"></canvas>
+
+                <div class="thumb-side">
+                  <div class="thumb-info">
+                    <div id="previewTitle" class="resultTitle">Lasse dein Bild klassifizieren</div>
+                    <div id="previewStatus" class="resultStatus"></div>
+                    <div class="controls-row" style="margin-top:8px;">
+                      <button id="classifyBtn">Classify</button>
+                      <button id="resetBtn" class="secondary" style="display:none">Reset</button>
+                    </div>
+                  </div>
+                  <canvas id="previewChart" class="thumb-chart" style="display:none"></canvas>
+                </div>
               </div>
             </div>
           </section>
@@ -125,21 +126,23 @@
     <h2>Dokumentation</h2>
     <h3>1) Technisch</h3>
     <ul>
-      <li><strong>ml5.js</strong>: Wrapper für TensorFlow.js, verwendet hier zum einfachen Laden und Verwenden von MobileNet für Bildklassifikation.</li>
-      <li><strong>Chart.js</strong>: Darstellung der Top‑N Vorhersagen als Balkendiagramm.</li>
-      <li><strong>chartjs-plugin-datalabels</strong>: Zeigt Werte direkt auf den Balken an.</li>
-      <li><strong>Vanilla JS / HTML / CSS</strong>: UI, Drag-&amp;Drop, FileReader, DOM-Manipulation.</li>
+      <li><strong>ml5.js</strong>: High‑level Wrapper für TensorFlow.js, verwendet zum Laden des vortrainierten MobileNet Modells und zur einfachen Bildklassifikation</li>
+      <li><strong>Chart.js</strong>: Darstellung der Vorhersagen als Balkendiagramme (Top‑N Confidence‑Werte)</li>
+      <li><strong>Vanilla JS</strong>: JavaScript steuert Laden des Modells, Zeichnen der Charts, die Beispielbilder und den Upload+Classification</li>
+      <li><strong>Weitere Besonderheiten:</strong> Der Upload erkennt ungültige Dateien (per MIME‑Type + Image‑Load), lehnt sehr kleine Bilder ab und der „Classify“‑Button bleibt inaktiv (disabled), bis ein gültiges Bild vollständig geladen ist.</li>
     </ul>
 
     <h3>2) Fachlich</h3>
-    <p>Implementierung: Die Seite lädt MobileNet (ml5) und klassifiziert Beispielbilder automatisch. Nutzer können eigene Bilder per Drag‑&‑Drop oder Datei‑Upload hinzufügen; das Bild wird angezeigt und kann per Button (oder automatisch) klassifiziert werden. Die Top‑3 Ergebnisse werden als Prozentsatz dargestellt. </p>
-    <p>Ergebnisse und Erfahrungen: MobileNet ist gut für generelle Objektklassen, aber unsicher bei feinen Rasseunterschieden oder bei schlechten Bildbedingungen. Quellen: MobileNet (TensorFlow), ml5.js Dokumentation, Chart.js Dokumentation.</p>
+      <p>Implementierung: Beim Start lädt <code>app.js</code> das MobileNet‑Modell über eine Wrapper‑Funktion. Die Beispielbilder werden automatisch klassifiziert und die Ergebnisse in den jeweiligen Chart‑Containern angezeigt. Der Upload‑Flow in <code>uploader.js</code> arbeitet in Schritten: 1) grobe Validierung (MIME‑Type), 2) Laden des Image zur Prüfung auf Lesbarkeit, 3) Mindestauflösung (Standard 20×20), 4) Anzeige der Preview per Data‑URL, 5) Klassifikation auf Knopfdruck; anschliessend werden die Top‑N Confidence‑Werte als Balkendiagramm dargestellt.</p>
+      <p>Wichtige Beobachtungen: MobileNet liefert in vielen Fällen nützliche Confidence‑Werte, ist jedoch eingeschränkt bei feinen Unterscheidungen (z. B. Unterklassen wie Hunderassen), Zeichnungen oder Szenen mit mehreren gleichwertigen Objekten. Die Visualisierung macht Unsicherheit gut sichtbar (breite Verteilungen oder niedrige Spitzenwerte). Quellen/Referenzen: MobileNet (TensorFlow), ml5.js Dokumentation, Chart.js.</p>
   </section>
 
+  <footer class="discreet-credit" aria-hidden="true">Diese Seite wurde von Lena Freitag für den Kurs „Deep Learning" an der BHT im Masterstudiengang Medieninformatik Online erstellt.</footer>
+
   </div>
   </div>
 
-  <script src="script.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
 

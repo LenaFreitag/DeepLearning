@@ -1,52 +1,22 @@
-# DeepLearning — Lokale Startanleitung
+# DeepLearning
 
-Kurz: Dieses Verzeichnis enthält eine kleine statische Webseite. Die Einstiegspunkte sind `index.html`, `script.js` und `styles.css`.
+> **Aufgabe (Kurs):** Diese Web‑App wurde im Rahmen des Kurses „Deep Learning" (Master Medieninformatik, BHT) erstellt. Aufgabe: Erweiterung des ml5 Image Classification Tutorials — Anzeige von Beispielbildern (richtig/falsch), Upload eigener Bilder und Visualisierung der Confidence‑Werte als Diagramm.
 
-Dateistruktur (Auszug):
+Starten
+- Aus dem Projektordner einen lokalen HTTP‑Server starten und `http://localhost:8000` im Browser öffnen.
+	- Mit Python: `python -m http.server 8000`
+	- Oder mit Node: `npx http-server . -p 8000`
 
-- [index.html](index.html)
-- [script.js](script.js)
-- [styles.css](styles.css)
-- images/
-  - correct/
-  - false/
+Kurz zur Nutzung
+- Bild hochladen oder per Drag‑&‑Drop ablegen.
+- `Classify` ist erst aktiv, wenn das Bild erfolgreich geladen wurde.
+- Ergebnisse werden als Balkendiagramm mit Prozentwerten angezeigt.
 
-Voraussetzungen
-- Ein moderner Webbrowser genügt zum schnellen Testen.
-- Optional: Python 3, Node.js (für `http-server`) oder die VS Code-Erweiterung **Live Server** für lokale HTTP-Server.
+Diskussion
+- Das vortrainierte MobileNet/ML5‑Modell funktioniert gut bei klaren, realen Fotos, hat aber Schwächen bei Zeichnungen, stark veränderten Bildern oder Mehrfachobjekten.
+- Hohe Confidence korreliert meist mit gut erkennbaren Objekten; bei geringen Werten hilft häufig eine andere Bildauswahl oder Vorverarbeitung.
 
-Wie starte ich die Seite?
-
-1) Schnell (ohne Server)
-
-- Einfach `index.html` im Dateimanager doppelklicken oder per Browser öffnen. Manche Features (z. B. fetch/AJAX) funktionieren dann wegen CORS/Dateiprotokoll nicht zuverlässig.
-
-2) Empfohlen: Ein einfacher lokaler HTTP-Server
-
-- Mit Python 3 (Windows PowerShell):
-
-```powershell
-# Aus dem Projektordner ausführen
-py -3 -m http.server 8000
-# oder falls `py` nicht verfügbar ist:
-python -m http.server 8000
-# Seite dann öffnen: http://localhost:8000
-```
-
-- Mit Node (kein globales Paket nötig):
-
-```powershell
-npx http-server . -p 8000
-# Seite dann öffnen: http://localhost:8000
-```
-
-3) Mit VS Code: Live Server
-
-- Installiere die Erweiterung **Live Server**, öffne `index.html`, Rechtsklick → *Open with Live Server*.
-
-Troubleshooting
-- Seite lädt nicht oder Bilder fehlen: Prüfe, ob Pfade in `index.html` korrekt sind und ob sich Dateien im gezeigten Ordner befinden.
-- Konsole im Browser (F12) öffnen, dort auftretende Fehler lesen.
-
-Brauche ich noch etwas anderes?
-- Wenn du möchtest, kann ich die README erweitern (z. B. Entwicklungs-Workflow, häufige Fehler, oder `package.json` für Hilfs-Skripte). Sag kurz, welche Ergänzungen du willst.
+Technisch / Abgabehinweise
+- Frameworks: `ml5.js` (Model API), `Chart.js` (Visualisierung).
+- Validierung: Es wird grob der MIME‑Typ geprüft und das Laden des Bildes validiert; sehr kleine Bilder werden abgewiesen.
+- Layout: Zweispaltige Darstellung (Bild links, Diagramm rechts) mit Beispielgalerie und Upload‑Bereich.
